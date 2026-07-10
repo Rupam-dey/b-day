@@ -9,6 +9,24 @@ import { ConfettiBurst } from '@/components/confetti-burst';
 import { GlassCard } from '@/components/glass-card';
 import { MusicPlayer } from '@/components/music-player';
 import { siteContent } from '@/lib/content';
+const flowermsg=[
+  {icon:<Heart />,
+    heading:"Your Warm Heart",
+    text:"Your infinite kindness, gentle nature, and the deep warmth you, Kinza, bring into my life every single day."
+  },
+   {icon:<Heart />,
+    heading:"Tulip Sweetness",
+    text:"How your presence, Kinza, brightens up my days, making everything feel a little more magical and beautiful."
+  },
+   {icon:<Heart />,
+    heading:"Our Shared Laughter",
+    text:"The silly inside jokes, the endless laughs, and how you, Kinza, make me feel completely myself."
+  },
+   {icon:<Heart />,
+    heading:"My Constant Inspiration",
+    text:"Your unwavering belief in me, Kinza, your strength, and the beautiful way you inspire me to grow."
+  }
+]
 
 function BalloonSvg() {
   return (
@@ -43,7 +61,7 @@ function BalloonSvg() {
 export default function Home() {
   const [showContent, setShowContent] = useState(false);
   const [triggerConfetti, setTriggerConfetti] = useState(false);
-  const [currentStep, setCurrentStep] = useState<'intro' | 'balloons' | 'cake'>('intro');
+  const [currentStep, setCurrentStep] = useState<'intro' | 'balloons' | 'cake' | 'flower'>('intro');
   const [noButtonPosition, setNoButtonPosition] = useState({ left: '72%', top: '50%' });
   const [noAttempts, setNoAttempts] = useState(0);
 
@@ -52,7 +70,7 @@ export default function Home() {
   const messages = useMemo(() => ['Puchu', 'Makes', 'My life', 'Beautiful'], []);
   const [activeBalloonIndex, setActiveBalloonIndex] = useState(0);
   const [poppedBalloonIndexes, setPoppedBalloonIndexes] = useState<number[]>([]);
-
+  const [showMessage, setShowMessage] = useState<number | null>(null);
   const moveNoButton = useCallback(() => {
     setNoAttempts((value) => value + 1);
     setNoButtonPosition({
@@ -185,6 +203,38 @@ export default function Home() {
               <p>Close your eyes, Kinza, and hold a special wish in your heart</p>
             </div>
             <Image src="/cake.png" alt="Birthday cake illustration" width={288} height={288} className=" rounded-[1.5rem]" />
+            <div >
+              <button onClick={() => setCurrentStep("flower")} className="group flex items-center gap-2 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-fuchsia-500 px-7 py-3.5 font-semibold text-white shadow-[0_16px_50px_rgba(255,89,137,0.35)] transition-all hover:translate-y-[-2px] hover:shadow-[0_20px_60px_rgba(255,89,137,0.45)]">
+
+                Continue
+              </button>
+            </div>
+          </motion.section>
+        }
+        {currentStep === 'flower' &&
+          <motion.section
+            key="balloons"
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -40 }}
+            transition={{ duration: 0.7 }}
+            className="relative flex min-h-screen flex-col items-center justify-center px-4 py-16 sm:px-6 lg:px-8"
+          >
+            <div className="mb-8 text-center">
+              <h2>For Kinza, who brings beauty to my world </h2>
+              <p>Each button represents a reason why Kinza is so special to me</p>
+            </div>
+            <div className="flex gap-4 mb-8">
+              {flowermsg.map((msg, index) => (
+                <div onClick={() => setShowMessage(index)} className="flex flex-none size-[48px] bg-white rounded-full shadow justify-center items-center" key={index}>{msg.icon}</div>
+              ))}
+            </div>
+            <div className="mb-8 p-4 rounded-2xl shodow bg-white max-w-[400px] text-center">
+              {showMessage === null && <p>Tap the icons above to reveal why I love you, puchu...</p>}
+              {showMessage !== null && <h2>{flowermsg[showMessage].heading}</h2>}
+              {showMessage !== null && <p>{flowermsg[showMessage].text}</p>}
+            </div>
+            <Image src="/flower2.png" alt="Birthday cake illustration" width={288} height={288} className=" rounded-[1.5rem]" />
             <div >
               <button className="group flex items-center gap-2 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-fuchsia-500 px-7 py-3.5 font-semibold text-white shadow-[0_16px_50px_rgba(255,89,137,0.35)] transition-all hover:translate-y-[-2px] hover:shadow-[0_20px_60px_rgba(255,89,137,0.45)]">
 

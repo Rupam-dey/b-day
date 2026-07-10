@@ -2,23 +2,34 @@
 
 import { motion } from 'framer-motion';
 
-const particles = [
-  { id: 1, left: '10%', top: '20%', delay: 0, size: 8 },
-  { id: 2, left: '20%', top: '70%', delay: 0.7, size: 10 },
-  { id: 3, left: '78%', top: '24%', delay: 1.1, size: 7 },
-  { id: 4, left: '84%', top: '68%', delay: 1.6, size: 9 },
+const hearts = [
+  { id: 1, left: '10%', top: '18%', delay: 0.2 },
+  { id: 2, left: '82%', top: '16%', delay: 0.7 },
+  { id: 3, left: '18%', top: '74%', delay: 1.1 },
+  { id: 4, left: '78%', top: '72%', delay: 1.4 },
 ];
 
 export function FloatingParticles() {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden">
-      {particles.map((particle) => (
+      {hearts.map((heart) => (
         <motion.div
-          key={particle.id}
-          className="absolute rounded-full bg-white/80"
-          style={{ left: particle.left, top: particle.top, width: particle.size, height: particle.size }}
-          animate={{ y: [0, -10, 0], opacity: [0.5, 1, 0.5], scale: [0.9, 1.15, 0.9] }}
-          transition={{ duration: 3.2 + particle.delay, repeat: Number.POSITIVE_INFINITY, ease: 'easeInOut', delay: particle.delay }}
+          key={heart.id}
+          className="absolute text-xl"
+          style={{ left: heart.left, top: heart.top }}
+          animate={{ y: [0, -18, 0], opacity: [0.35, 0.9, 0.35], scale: [0.9, 1.1, 0.9] }}
+          transition={{ duration: 3.2, repeat: Number.POSITIVE_INFINITY, delay: heart.delay, ease: 'easeInOut' }}
+        >
+          💗
+        </motion.div>
+      ))}
+      {[0, 1, 2, 3].map((dot) => (
+        <motion.span
+          key={`dot-${dot}`}
+          className="absolute h-2 w-2 rounded-full bg-white/80"
+          style={{ left: `${18 + dot * 18}%`, top: `${22 + dot * 12}%` }}
+          animate={{ y: [0, -8, 0], opacity: [0.2, 0.8, 0.2] }}
+          transition={{ duration: 2.4 + dot * 0.2, repeat: Number.POSITIVE_INFINITY, ease: 'easeInOut' }}
         />
       ))}
     </div>

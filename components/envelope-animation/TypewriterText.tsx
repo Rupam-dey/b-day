@@ -36,7 +36,7 @@ export function TypewriterText({ lines, isActive }: TypewriterTextProps) {
           return next;
         });
         setCharIndex((prev) => prev + 1);
-      }, 28);
+      }, 30);
       return () => window.clearTimeout(timeout);
     }
 
@@ -48,15 +48,13 @@ export function TypewriterText({ lines, isActive }: TypewriterTextProps) {
   }, [charIndex, isActive, lineIndex, lines]);
 
   return (
-    <div className="mt-4 min-h-[120px] text-left text-base leading-8 text-[#5b2440] sm:text-lg">
+    <div className="min-h-24 text-left text-sm leading-7 text-rose-900/80">
       {displayedLines.map((line, index) => (
-        <div key={`${line}-${index}`} className="whitespace-pre-wrap">
+        <div key={`${line}-${index}`} className="whitespace-pre-wrap font-light">
           {line}
         </div>
       ))}
-      {!isComplete && isActive && (
-        <span className="ml-1 inline-block h-5 w-[2px] animate-pulse bg-rose-500 align-middle" />
-      )}
+      {!isComplete && isActive && <span className="ml-1 inline-block h-4 w-0.5 animate-pulse bg-rose-500 align-middle" />}
     </div>
   );
 }

@@ -3,11 +3,11 @@
 import { useCallback, useMemo, useState } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Heart, Music4, PartyPopper, Send, Sparkles, AtSign, Camera } from 'lucide-react';
+import { ArrowRight, Heart, Music4, Sparkles } from 'lucide-react';
 import { BackgroundEffects } from '@/components/background-effects';
 import { ConfettiBurst } from '@/components/confetti-burst';
-import { GlassCard } from '@/components/glass-card';
 import { MusicPlayer } from '@/components/music-player';
+import { PremiumEnvelope } from '@/components/envelope-animation/PremiumEnvelope';
 import { siteContent } from '@/lib/content';
 const flowermsg=[
   {icon:<Heart />,
@@ -61,18 +61,14 @@ function BalloonSvg() {
 export default function Home() {
   const [showContent, setShowContent] = useState(false);
   const [triggerConfetti, setTriggerConfetti] = useState(false);
-  const [currentStep, setCurrentStep] = useState<'intro' | 'balloons' | 'cake' | 'flower'>('intro');
+  const [currentStep, setCurrentStep] = useState<'intro' | 'balloons' | 'cake' | 'flower'| 'letter'>('intro');
   const [noButtonPosition, setNoButtonPosition] = useState({ left: '72%', top: '50%' });
-  const [noAttempts, setNoAttempts] = useState(0);
 
-  const gallery = useMemo(() => siteContent.galleryImages, []);
-  const timeline = useMemo(() => siteContent.timelineEvents, []);
   const messages = useMemo(() => ['Puchu', 'Makes', 'My life', 'Beautiful'], []);
   const [activeBalloonIndex, setActiveBalloonIndex] = useState(0);
   const [poppedBalloonIndexes, setPoppedBalloonIndexes] = useState<number[]>([]);
   const [showMessage, setShowMessage] = useState<number | null>(null);
   const moveNoButton = useCallback(() => {
-    setNoAttempts((value) => value + 1);
     setNoButtonPosition({
       left: `${Math.random() * 70 + 15}%`,
       top: `${Math.random() * 70 + 15}%`,
@@ -236,7 +232,7 @@ export default function Home() {
             </div>
             <Image src="/flower2.png" alt="Birthday cake illustration" width={288} height={288} className=" rounded-[1.5rem]" />
             <div >
-              <button className="group flex items-center gap-2 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-fuchsia-500 px-7 py-3.5 font-semibold text-white shadow-[0_16px_50px_rgba(255,89,137,0.35)] transition-all hover:translate-y-[-2px] hover:shadow-[0_20px_60px_rgba(255,89,137,0.45)]">
+              <button onClick={()=>setCurrentStep("letter")} className="group flex items-center gap-2 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-fuchsia-500 px-7 py-3.5 font-semibold text-white shadow-[0_16px_50px_rgba(255,89,137,0.35)] transition-all hover:translate-y-[-2px] hover:shadow-[0_20px_60px_rgba(255,89,137,0.45)]">
 
                 Continue
               </button>
@@ -244,6 +240,10 @@ export default function Home() {
           </motion.section>
         }
       </AnimatePresence>
+
+      
+         { currentStep === "letter" && <PremiumEnvelope /> }
+      
 
       {/* <AnimatePresence>
         {showContent ? (

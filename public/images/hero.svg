@@ -1,0 +1,30 @@
+<svg width="640" height="480" viewBox="0 0 640 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="640" height="480" rx="40" fill="url(#bg)"/>
+  <circle cx="184" cy="138" r="96" fill="#FFD9E4" fill-opacity="0.8"/>
+  <circle cx="474" cy="118" r="84" fill="#F4D2FF" fill-opacity="0.7"/>
+  <circle cx="388" cy="332" r="118" fill="#FFE1AF" fill-opacity="0.55"/>
+  <path d="M239 298C239 248 278 208 329 208C380 208 419 248 419 298V333H239V298Z" fill="#FF6A8E"/>
+  <rect x="224" y="333" width="212" height="72" rx="24" fill="#FF8AAE"/>
+  <rect x="263" y="266" width="42" height="66" rx="16" fill="#3B1E3C"/>
+  <rect x="337" y="266" width="42" height="66" rx="16" fill="#3B1E3C"/>
+  <circle cx="284" cy="280" r="6" fill="#FFF9FB"/>
+  <circle cx="358" cy="280" r="6" fill="#FFF9FB"/>
+  <path d="M303 314C307 325 331 325 337 314" stroke="#FFF9FB" stroke-width="4" stroke-linecap="round"/>
+  <path d="M236 176C236 123 273 94 320 94C367 94 404 123 404 176" stroke="#FF4D7A" stroke-width="16" stroke-linecap="round"/>
+  <path d="M244 166C244 118 274 86 320 86C366 86 396 118 396 166" stroke="#FFF" stroke-width="8" stroke-linecap="round"/>
+  <path d="M206 377C218 353 238 341 264 341H296" stroke="#FF4D7A" stroke-width="12" stroke-linecap="round"/>
+  <path d="M434 377C422 353 402 341 376 341H344" stroke="#FF4D7A" stroke-width="12" stroke-linecap="round"/>
+  <path d="M182 182C182 149 208 124 242 124" stroke="#FFF" stroke-width="8" stroke-linecap="round"/>
+  <path d="M457 183C457 151 432 126 399 126" stroke="#FFF" stroke-width="8" stroke-linecap="round"/>
+  <rect x="132" y="110" width="116" height="54" rx="24" fill="#FFF4F8" fill-opacity="0.8"/>
+  <text x="148" y="144" fill="#FF4D7A" font-family="Arial, sans-serif" font-size="24">Happy</text>
+  <rect x="392" y="110" width="116" height="54" rx="24" fill="#FFF4F8" fill-opacity="0.8"/>
+  <text x="420" y="144" fill="#FF4D7A" font-family="Arial, sans-serif" font-size="24">Day</text>
+  <defs>
+    <linearGradient id="bg" x1="80" y1="40" x2="560" y2="456" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF7FB"/>
+      <stop offset="0.5" stop-color="#FFDCE8"/>
+      <stop offset="1" stop-color="#F2D8FF"/>
+    </linearGradient>
+  </defs>
+</svg>

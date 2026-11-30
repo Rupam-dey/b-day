@@ -32,11 +32,7 @@ export function InteractiveEnvelope() {
   const [hasOpened, setHasOpened] = useState(false);
 
   useEffect(() => {
-    if (!isOpen) {
-      setShowLetter(false);
-      setShowTyping(false);
-      return;
-    }
+    if (!isOpen) return;
 
     const letterTimer = window.setTimeout(() => setShowLetter(true), 420);
     const typingTimer = window.setTimeout(() => setShowTyping(true), 860);
@@ -139,7 +135,7 @@ export function InteractiveEnvelope() {
                 className="relative"
               >
                 <Envelope isOpen={isOpen} isHovered={isHovered} onToggle={handleToggle} />
-                <Letter isVisible={showLetter}>
+                <Letter status={showLetter ? 'opened' : 'closed'}>
                   <div className="space-y-3">
                     <p className="text-[0.95rem] font-semibold uppercase tracking-[0.3em] text-rose-400">A little note for you</p>
                     <TypewriterText lines={letterLines} isActive={showTyping} />

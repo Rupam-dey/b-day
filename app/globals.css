@@ -3,6 +3,10 @@
 :root {
   --background: #fff7fb;
   --foreground: #3f1233;
+  --reference-heading: #ff2d96;
+  --reference-copy: #be123c;
+  --reference-script-font: "Segoe Script", "Brush Script MT", cursive;
+  --reference-copy-font: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
 }
 
 html {
@@ -12,15 +16,57 @@ html {
 body {
   min-height: 100vh;
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--reference-copy);
+  font-family: var(--reference-copy-font);
+  font-size: 1.125rem;
+  font-style: italic;
+  line-height: 1.625;
+}
+
+main {
+  color: var(--reference-copy);
+  font-family: var(--reference-copy-font);
+  font-style: italic;
+}
+
+main :is(div, p, button, span, a, label, li, blockquote, small, strong, em) {
+  color: var(--reference-copy) !important;
+  font-family: var(--reference-copy-font) !important;
+  font-size: 1.125rem !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+  line-height: 1.625 !important;
+}
+
+main :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--reference-heading) !important;
+  font-family: var(--reference-script-font) !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+}
+
+main :is(h1, h2, h3, h4, h5, h6) span {
+  color: inherit !important;
+  font-family: inherit !important;
+  font-size: inherit !important;
+  font-style: inherit !important;
+  font-weight: inherit !important;
+  line-height: inherit !important;
+}
+
+main button[class*="bg-gradient-to-r"] {
+  background-color: #e93690!important;
+  background-image: none !important;
+  color: #fff !important;
+}
+
+main .memory-card-front,
+main .memory-card-front span {
+  font-size: 0.875rem !important;
+  line-height: 1.25rem !important;
 }
 
 * {
   box-sizing: border-box;
 }
 
-::selection {
-  background: rgba(255, 77, 122, 0.3);
-  color: #4b113d;
-}

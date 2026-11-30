@@ -3,9 +3,9 @@
 import { useEffect } from 'react';
 import confetti from 'canvas-confetti';
 
-export function ConfettiBurst({ trigger }: { trigger: boolean }) {
+export function ConfettiBurst({ trigger }: { trigger: number }) {
   useEffect(() => {
-    if (!trigger) return;
+    if (trigger === 0) return;
     confetti({
       particleCount: 180,
       spread: 90,

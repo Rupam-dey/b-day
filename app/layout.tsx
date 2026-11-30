@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Happy Birthday, Kinza",
+  title: "Happy Birthday, Puchu",
   description: "A romantic animated birthday experience built with Next.js and Tailwind CSS",
 };
 

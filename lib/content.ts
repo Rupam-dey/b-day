@@ -1,10 +1,10 @@
 export const siteContent = {
-  recipientName: "Kinza",
+  recipientName: "Puchu",
   senderName: "Your Love",
   birthdayMessage:
     "Happy Birthday, my love. Every day with you feels like a celebration, and I hope today wraps you in joy, softness, and a thousand little reasons to smile.",
   loveLetter:
-    "My dearest Kinza,\n\nYou are the quiet magic in my everyday life — the reason my heart feels lighter, warmer, and more alive. I still fall for you in the smallest moments: your laugh, your kindness, the way your eyes make everything feel beautiful. Today, I want you to know that my love for you is not only grand, but deeply tender and forever.\n\nHappy birthday to the one who makes my world glow.",
+    "My dearest Puchu,\n\nYou are the quiet magic in my everyday life — the reason my heart feels lighter, warmer, and more alive. I still fall for you in the smallest moments: your laugh, your kindness, the way your eyes make everything feel beautiful. Today, I want you to know that my love for you is not only grand, but deeply tender and forever.\n\nHappy birthday to the one who makes my world glow.",
   timelineEvents: [
     {
       title: "The First Smile",

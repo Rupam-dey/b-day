@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Pause, Play } from 'lucide-react';
+import { Volume2 } from 'lucide-react';
 
-export function MusicPlayer({ src, title }: { src: string; title: string }) {
+export function MusicPlayer({ src }: { src: string }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
 
@@ -36,21 +36,19 @@ export function MusicPlayer({ src, title }: { src: string; title: string }) {
   };
 
   return (
-    <div className="flex items-center gap-3 rounded-full border border-white/30 bg-white/10 px-4 py-2 shadow-[0_12px_40px_rgba(255,255,255,0.14)] backdrop-blur-xl">
+    <>
       <audio ref={audioRef} src={src} preload="auto" loop />
       <motion.button
+        type="button"
         whileTap={{ scale: 0.95 }}
         whileHover={{ scale: 1.05 }}
         onClick={togglePlayback}
-        className="flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-pink-600 shadow-lg"
+        className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-pink-500 shadow-lg"
         aria-label={isPlaying ? 'Pause music' : 'Play music'}
+        aria-pressed={isPlaying}
       >
-        {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+        <Volume2 className="h-5 w-5 text-pink-500" />
       </motion.button>
-      <div className="min-w-0">
-        <p className="truncate text-sm font-semibold text-white">{title}</p>
-        <p className="text-xs text-pink-100/80">{isPlaying ? 'Playing softly' : 'Ready to play'}</p>
-      </div>
-    </div>
+    </>
   );
 }

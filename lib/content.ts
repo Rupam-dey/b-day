@@ -34,7 +34,7 @@ export const siteContent = {
     spotify: "https://spotify.com",
   },
   music: {
-    src: "/music/birthday-song.wav",
+    src: "/bday.mp3",
     title: "Sweet Birthday Melody",
   },
   colors: {

@@ -2,31 +2,73 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Volume2 } from 'lucide-react';
+import { MousePointer2, Volume2, VolumeX } from 'lucide-react';
 
-export function MusicPlayer({ src }: { src: string }) {
+export function MusicPlayer({
+  src,
+  showClickHint,
+  onMusicButtonClick,
+}: {
+  src: string;
+  showClickHint: boolean;
+  onMusicButtonClick: () => void;
+}) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
 
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
 
-    const handleEnded = () => setIsPlaying(false);
-    audio.addEventListener('ended', handleEnded);
-    return () => audio.removeEventListener('ended', handleEnded);
+    const handlePlay = () => setIsPlaying(true);
+    const handlePause = () => setIsPlaying(false);
+    const handleInteraction = (event: Event) => {
+      const target = event.target;
+      if (
+        target instanceof Element &&
+        target.closest('[data-music-toggle]')
+      ) {
+        return;
+      }
+
+      if (audio.paused) {
+        audio.play().then(
+          () => setIsPlaying(true),
+          () => setIsPlaying(false),
+        );
+      }
+    };
+
+    audio.addEventListener('play', handlePlay);
+    audio.addEventListener('pause', handlePause);
+    document.addEventListener('pointerdown', handleInteraction);
+    document.addEventListener('keydown', handleInteraction);
+    audio.play().then(
+      () => setIsPlaying(true),
+      () => setIsPlaying(false),
+    );
+    return () => {
+      audio.removeEventListener('play', handlePlay);
+      audio.removeEventListener('pause', handlePause);
+      document.removeEventListener('pointerdown', handleInteraction);
+      document.removeEventListener('keydown', handleInteraction);
+    };
   }, []);
 
-  const togglePlayback = async () => {
+  const toggleMute = async () => {
+    onMusicButtonClick();
     const audio = audioRef.current;
     if (!audio) return;
 
-    if (isPlaying) {
-      audio.pause();
-      setIsPlaying(false);
+    if (!audio.paused) {
+      audio.muted = !audio.muted;
+      setIsMuted(audio.muted);
       return;
     }
 
+    audio.muted = false;
+    setIsMuted(false);
     try {
       await audio.play();
       setIsPlaying(true);
@@ -37,17 +79,36 @@ export function MusicPlayer({ src }: { src: string }) {
 
   return (
     <>
-      <audio ref={audioRef} src={src} preload="auto" loop />
+      <audio ref={audioRef} src={src} autoPlay preload="auto" loop />
       <motion.button
         type="button"
+        data-music-toggle
         whileTap={{ scale: 0.95 }}
         whileHover={{ scale: 1.05 }}
-        onClick={togglePlayback}
-        className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-pink-500 shadow-lg"
-        aria-label={isPlaying ? 'Pause music' : 'Play music'}
-        aria-pressed={isPlaying}
+        onClick={toggleMute}
+        className={`flex h-12 w-12 items-center justify-center rounded-full shadow-lg transition-colors ${
+          isPlaying && !isMuted ? 'bg-pink-500' : 'bg-white'
+        } relative`}
+        aria-label={
+          !isPlaying ? 'Play music' : isMuted ? 'Unmute music' : 'Mute music'
+        }
+        aria-pressed={isMuted}
       >
-        <Volume2 className="h-5 w-5 text-pink-500" />
+        {isPlaying && !isMuted ? (
+          <Volume2 className="h-5 w-5 text-white" />
+        ) : (
+          <VolumeX className="h-5 w-5 text-pink-500" />
+        )}
+        {showClickHint && (
+          <motion.span
+            aria-hidden="true"
+            animate={{ x: [0, -5, 0], y: [0, -5, 0], scale: [1, 1.08, 1] }}
+            transition={{ duration: 1.2, repeat: Infinity, ease: 'easeInOut' }}
+            className="pointer-events-none absolute -bottom-2 -right-2 z-10 text-pink-600"
+          >
+            <MousePointer2 className="h-7 w-7 fill-white drop-shadow-lg" />
+          </motion.span>
+        )}
       </motion.button>
     </>
   );

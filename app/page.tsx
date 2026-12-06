@@ -86,6 +86,7 @@ export default function Home() {
   const [showContent, setShowContent] = useState(false);
   const [confettiTrigger, setConfettiTrigger] = useState(0);
   const [currentStep, setCurrentStep] = useState<ExperienceStep>('intro');
+  const [showMusicHint, setShowMusicHint] = useState(true);
   const [noButtonPosition, setNoButtonPosition] = useState({ left: '72%', top: '50%', mobileLeft: '50%' });
   const [continueButtonPosition, setContinueButtonPosition] = useState({ left: '50%', top: '50%' });
 
@@ -117,6 +118,13 @@ export default function Home() {
     window.addEventListener('popstate', syncStepFromUrl);
     return () => window.removeEventListener('popstate', syncStepFromUrl);
   }, []);
+
+  useEffect(() => {
+    if (currentStep !== 'intro' || !showMusicHint) return;
+
+    const timeoutId = window.setTimeout(() => setShowMusicHint(false), 10_000);
+    return () => window.clearTimeout(timeoutId);
+  }, [currentStep, showMusicHint]);
 
   useEffect(() => {
     if (selectedGalleryPhoto === null) return;
@@ -159,7 +167,11 @@ export default function Home() {
       <BackgroundEffects />
       <ConfettiBurst trigger={confettiTrigger} />
       <div className="absolute right-4 top-4 z-50">
-        <MusicPlayer src={siteContent.music.src} />
+        <MusicPlayer
+          src={siteContent.music.src}
+          showClickHint={showMusicHint && currentStep === 'intro'}
+          onMusicButtonClick={() => setShowMusicHint(false)}
+        />
       </div>
 
       {currentStep === 'intro' && <section className="relative flex min-h-screen items-center justify-center px-4 py-16 sm:px-6 lg:px-8">
@@ -167,7 +179,7 @@ export default function Home() {
         <div className="relative z-10 flex w-full max-w-6xl flex-col items-center text-center">
           <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="mb-4 flex items-center gap-3 rounded-full border border-white/40 bg-white/20 px-4 py-2 shadow-lg backdrop-blur-xl">
             <Music4 className="h-4 w-4 text-pink-600" />
-            <span className="text-sm font-medium text-pink-700">Turn on for a better experience</span>
+            <span className="text-sm font-medium text-pink-700">Turn on music for a better experience</span>
           </motion.div>
 
           <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.15 }} className="mb-4 text-4xl font-black tracking-tight text-[#4b113d] sm:text-5xl lg:text-7xl">
